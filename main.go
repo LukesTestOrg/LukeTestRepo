@@ -12,7 +12,7 @@ func main() {
 		if err != nil {
 			return err
 		}
-		bucket2, err := s3.NewBucket(ctx, "hey-look-new-bucket", nil)
+		bucket2, err := s3.NewBucket(ctx, "hey-look-newasdasd-bucket", nil)
 		if err != nil {
 			return err
 		}
