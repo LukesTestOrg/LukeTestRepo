@@ -16,9 +16,10 @@ func main() {
 		if err != nil {
 			return err
 		}
-
+		
 		// Export the name of the bucket
 		ctx.Export("bucketName", bucket.ID())
+		ctx.Export("bucket2Name", bucket2.ID())
 		return nil
 	})
 }
