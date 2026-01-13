@@ -19,11 +19,13 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Authenticate with Pulumi Cloud
-        uses: pulumi/auth-actions@v1
+      - name: Open ESC Environment
+        uses: pulumi/esc-action@v1
         with:
-          organization: test_local
-          esc-env: aws/aws-oidc-admin
+          environment: aws/aws-oidc-admin
+          oidc-auth: true
+          oidc-organization: test_local
+          oidc-requested-token-type: urn:pulumi:token-type:access_token:organization
 
       - name: Pulumi Preview
         uses: pulumi/actions@v6
