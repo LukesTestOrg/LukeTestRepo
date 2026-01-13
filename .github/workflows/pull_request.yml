@@ -31,13 +31,18 @@ jobs:
         env:
           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
 
-      - name: Debug Environment
+      - name: Debug GitHub Event
         run: |
-          echo "GITHUB_ACTIONS=$GITHUB_ACTIONS"
-          echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
-          echo "GITHUB_REPOSITORY=$GITHUB_REPOSITORY"
+          echo "GITHUB_EVENT_PATH=$GITHUB_EVENT_PATH"
           echo "GITHUB_EVENT_NAME=$GITHUB_EVENT_NAME"
           echo "GITHUB_SHA=$GITHUB_SHA"
+          echo "GITHUB_REF=$GITHUB_REF"
+          if [ -f "$GITHUB_EVENT_PATH" ]; then
+            echo "=== Event File Contents ==="
+            cat "$GITHUB_EVENT_PATH" | jq '.pull_request.head.sha, .pull_request.head.ref, .number'
+          else
+            echo "GITHUB_EVENT_PATH file does not exist!"
+          fi
 
       - name: Pulumi Preview
         uses: pulumi/actions@v6
