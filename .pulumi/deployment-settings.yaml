@@ -1,3 +1,0 @@
-executorContext:
-  executorType: gitHubActions
-  runnerLabel: arc-runner-set
