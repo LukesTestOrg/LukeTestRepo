@@ -18,7 +18,7 @@ func main() {
 		}
 		
 		// Export the name of the bucket
-		ctx.Export("bucketName", bucket.ID())
+		ctx.Export("bucketNamess", bucket.ID())
 		ctx.Export("bucket2Name", bucket2.ID())
 		return nil
 	})
