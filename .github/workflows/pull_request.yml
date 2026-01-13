@@ -23,6 +23,7 @@ jobs:
         uses: pulumi/esc-action@v1
         with:
           environment: aws/aws-oidc-admin
+          cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
           oidc-auth: true
           oidc-organization: test_local
           oidc-requested-token-type: urn:pulumi:token-type:access_token:organization
@@ -32,6 +33,7 @@ jobs:
         with:
           command: preview
           stack-name: test_local/LukeTestRepo/testorgrepo
+          cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
           comment-on-pr: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
