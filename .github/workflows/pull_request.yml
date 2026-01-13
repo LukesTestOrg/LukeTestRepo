@@ -3,7 +3,6 @@ on:
   pull_request:
 
 permissions:
-  id-token: write
   contents: read
   pull-requests: write
 
@@ -24,9 +23,8 @@ jobs:
         with:
           environment: aws/aws-oidc-admin
           cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
-          oidc-auth: true
-          oidc-organization: test_local
-          oidc-requested-token-type: urn:pulumi:token-type:access_token:organization
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
 
       - name: Pulumi Preview
         uses: pulumi/actions@v6
@@ -37,3 +35,4 @@ jobs:
           comment-on-pr: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
