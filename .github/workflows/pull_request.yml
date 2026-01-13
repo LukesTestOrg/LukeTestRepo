@@ -31,17 +31,20 @@ jobs:
         env:
           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
 
-      - name: Debug GitHub Event
+      - name: Debug GitHub Event Path
         run: |
+          echo "=== Environment ==="
           echo "GITHUB_EVENT_PATH=$GITHUB_EVENT_PATH"
-          echo "GITHUB_EVENT_NAME=$GITHUB_EVENT_NAME"
           echo "GITHUB_SHA=$GITHUB_SHA"
-          echo "GITHUB_REF=$GITHUB_REF"
-          if [ -f "$GITHUB_EVENT_PATH" ]; then
-            echo "=== Event File Contents ==="
-            cat "$GITHUB_EVENT_PATH" | jq '.pull_request.head.sha, .pull_request.head.ref, .number'
+          echo "GITHUB_EVENT_NAME=$GITHUB_EVENT_NAME"
+
+          echo "=== Event File ==="
+          if [ -n "$GITHUB_EVENT_PATH" ] && [ -f "$GITHUB_EVENT_PATH" ]; then
+            echo "File exists, contents:"
+            cat "$GITHUB_EVENT_PATH" | jq '{number, action, "head_sha": .pull_request.head.sha, "head_ref": .pull_request.head.ref}'
           else
-            echo "GITHUB_EVENT_PATH file does not exist!"
+            echo "ERROR: GITHUB_EVENT_PATH is empty or file does not exist!"
+            echo "This is why rich comments are not posting!"
           fi
 
       - name: Pulumi Preview
