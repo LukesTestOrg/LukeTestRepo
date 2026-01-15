@@ -48,7 +48,7 @@ jobs:
           fi
 
       - name: Pulumi Preview
-        uses: pulumi/actions@v6
+        uses: pulumi/actions@v5
         with:
           command: preview
           stack-name: test_local/LukeTestRepo/testorgrepo
