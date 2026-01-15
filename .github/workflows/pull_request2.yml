@@ -34,7 +34,7 @@ jobs:
       - uses: pulumi/actions@v5
         with:
           command: preview
-          stack-name: test_local/LukeTestRepo/testorgrepo
+          stack-name: LukeTestRepo/testorgrepo
           cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
           upsert: true
         env:
