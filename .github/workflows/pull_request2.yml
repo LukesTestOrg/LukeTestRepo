@@ -1,4 +1,4 @@
-name: Pulumi Preview
+name: Pulumi Preview2
 on:
   - pull_request
 env:
@@ -12,11 +12,11 @@ jobs:
     runs-on: arc-runner-set
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4.0.2
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
         with:
-          node-version: 18
-          cache: 'npm'
-      - run: npm install
+          go-version-file: go.mod
 
       - name: Install ESC CLI
         uses: pulumi/esc-action@v1
