@@ -12,9 +12,14 @@ func main() {
 		if err != nil {
 			return err
 		}
+		bucket2, err := s3.NewBucket(ctx, "test-org-bucket2", nil)
+		if err != nil {
+			return err
+		}
 
 		// Export the name of the bucket
 		ctx.Export("buuuckddkwwwsketNaaameeeeeee", bucket.ID())
+		ctx.Export("heybucket", bucket2.ID())
 		return nil
 	})
 }
