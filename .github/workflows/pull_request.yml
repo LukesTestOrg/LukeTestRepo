@@ -47,13 +47,13 @@ jobs:
             echo "This is why rich comments are not posting!"
           fi
 
-      - name: Pulumi Preview
-        uses: pulumi/actions@v5
-        with:
-          command: preview
-          stack-name: test_local/LukeTestRepo/testorgrepo
-          cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
-          comment-on-pr: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+      # - name: Pulumi Preview
+      #   uses: pulumi/actions@v6
+      #   with:
+      #     command: preview
+      #     stack-name: test_local/LukeTestRepo/testorgrepo
+      #     cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
+      #     comment-on-pr: false
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      #     PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}

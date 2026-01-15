@@ -1,0 +1,41 @@
+name: Pulumi Preview
+on:
+  - pull_request
+env:
+  AWS_REGION : "us-west-2"
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  preview:
+    name: Preview
+    runs-on: arc-runner-set
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4.0.2
+        with:
+          node-version: 18
+          cache: 'npm'
+      - run: npm install
+
+      - name: Install ESC CLI
+        uses: pulumi/esc-action@v1
+
+      - name: Login to ESC
+        run: esc login https://api-lward-local.review-stacks.pulumi-dev.io
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+
+      - name: Open ESC Environment
+        run: esc open test_local/aws/aws-oidc-admin --format dotenv >> $GITHUB_ENV
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+
+      - uses: pulumi/actions@v5
+        with:
+          command: preview
+          stack-name: test_local/LukeTestRepo/testorgrepo
+          cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
+          upsert: true
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
