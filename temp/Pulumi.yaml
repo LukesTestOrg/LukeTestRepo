@@ -1,0 +1,7 @@
+name: luketestrepo
+description: ""
+runtime: go
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: aws-go
