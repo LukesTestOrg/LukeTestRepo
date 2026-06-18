@@ -1,0 +1,59 @@
+# name: Pulumi Preview
+# on:
+#   pull_request:
+
+# permissions:
+#   contents: read
+#   pull-requests: write
+
+# jobs:
+#   preview:
+#     name: Preview
+#     runs-on: arc-runner-set
+#     steps:
+#       - uses: actions/checkout@v4
+
+#       - name: Setup Go
+#         uses: actions/setup-go@v5
+#         with:
+#           go-version-file: go.mod
+
+#       - name: Install ESC CLI
+#         uses: pulumi/esc-action@v1
+
+#       - name: Login to ESC
+#         run: esc login https://api-lward-local.review-stacks.pulumi-dev.io
+#         env:
+#           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+
+#       - name: Open ESC Environment
+#         run: esc open test_local/aws/aws-oidc-admin --format dotenv >> $GITHUB_ENV
+#         env:
+#           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+
+#       - name: Debug GitHub Event Path
+#         run: |
+#           echo "=== Environment ==="
+#           echo "GITHUB_EVENT_PATH=$GITHUB_EVENT_PATH"
+#           echo "GITHUB_SHA=$GITHUB_SHA"
+#           echo "GITHUB_EVENT_NAME=$GITHUB_EVENT_NAME"
+
+#           echo "=== Event File ==="
+#           if [ -n "$GITHUB_EVENT_PATH" ] && [ -f "$GITHUB_EVENT_PATH" ]; then
+#             echo "File exists, contents:"
+#             cat "$GITHUB_EVENT_PATH" | jq '{number, action, "head_sha": .pull_request.head.sha, "head_ref": .pull_request.head.ref}'
+#           else
+#             echo "ERROR: GITHUB_EVENT_PATH is empty or file does not exist!"
+#             echo "This is why rich comments are not posting!"
+#           fi
+
+#       # - name: Pulumi Preview
+#       #   uses: pulumi/actions@v6
+#       #   with:
+#       #     command: preview
+#       #     stack-name: test_local/LukeTestRepo/testorgrepo
+#       #     cloud-url: https://api-lward-local.review-stacks.pulumi-dev.io
+#       #     comment-on-pr: false
+#       #   env:
+#       #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#       #     PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
